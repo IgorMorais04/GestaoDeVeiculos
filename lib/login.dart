@@ -39,54 +39,47 @@ class _LoginPageState extends State<LoginPage> {
       false; // Controla a visibilidade do pop-up de recuperação de senha
 
   void _login() {
+    // Resetando os erros
     setState(() {
-      // Resetando os erros
       _emailError = "";
       _passwordError = "";
-      _isLoading = true; // Ativa o indicador de loading
-      _showErrorPopUp = false; // Reseta o pop-up de erro
+      _isLoading = true;
+      _showErrorPopUp = false;
+    });
 
-      // Validando se os campos estão vazios
-      if (_emailController.text.isEmpty) {
+    // Validando se os campos estão vazios
+    if (_emailController.text.isEmpty) {
+      setState(() {
         _emailError = "Por favor, insira o e-mail.";
-      }
+      });
+    }
 
-      // Validando o e-mail e senha
-      if (_emailController.text != 'usuario@exemplo.com' &&
-          _emailError.isEmpty) {
+    // Validando o e-mail e senha
+    if (_emailController.text != 'igor.morais@empresa.com' &&
+        _emailError.isEmpty) {
+      setState(() {
         _emailError = "E-mail inválido.";
-      }
+      });
+    }
 
-      if (_passwordController.text.isEmpty) {
+    if (_passwordController.text.isEmpty) {
+      setState(() {
         _passwordError = "Por favor, insira a senha.";
-      } else if (_passwordController.text != 'senha123' &&
-          _passwordError.isEmpty) {
+      });
+    } else if (_passwordController.text != 'senha123' &&
+        _passwordError.isEmpty) {
+      setState(() {
         _passwordError = "Senha inválida.";
-      }
+      });
+    }
 
-      // Se houver erro, limpa os campos de texto
-      if (_emailError.isNotEmpty || _passwordError.isNotEmpty) {
-        _emailController.clear();
-        _passwordController.clear();
-        _showErrorPopUp = true; // Exibe o pop-up de erro
-      }
-
-      // Se não houver erro, pode continuar o login
-      if (_emailError.isEmpty && _passwordError.isEmpty) {
-        // Aqui você pode redirecionar para a página principal
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const PrincipalPage(),
-          ), // Redireciona para a página principal
-        );
-      }
-
-      // Desativa o loading depois de um tempo
-      Future.delayed(const Duration(seconds: 2), () {
-        setState(() {
-          _isLoading = false; // Desativa o indicador de loading
-        });
+    // Se houver erro
+    if (_emailError.isNotEmpty || _passwordError.isNotEmpty) {
+      _emailController.clear();
+      _passwordController.clear();
+      setState(() {
+        _showErrorPopUp = true;
+        _isLoading = false;
       });
 
       // Faz o pop-up desaparecer após 3 segundos
@@ -95,7 +88,15 @@ class _LoginPageState extends State<LoginPage> {
           _showErrorPopUp = false;
         });
       });
-    });
+
+      return; // Cancela o login
+    }
+
+    // Se não houver erro, redireciona
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const PrincipalPage()),
+    );
   }
 
   void _showPasswordResetDialog() {
@@ -127,6 +128,94 @@ class _LoginPageState extends State<LoginPage> {
 
   void _clearEmail() {
     _emailController.clear(); // Limpa o campo de e-mail
+  }
+
+  void _showForgotPasswordDialog() {
+    final TextEditingController emailController = TextEditingController();
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          title: const Text(
+            'Esqueci minha senha',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+          ),
+          content: SizedBox(
+            width: 400,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Se o email inserido abaixo for válido, você receberá um email contendo instruções para resetar sua senha.',
+                  style: TextStyle(fontSize: 14),
+                ),
+                const SizedBox(height: 20),
+                TextField(
+                  controller: emailController,
+                  decoration: InputDecoration(
+                    labelText: 'Email de recuperação',
+                    labelStyle: const TextStyle(color: Colors.green),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actionsPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 10,
+          ),
+          actions: [
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green[700],
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                    ),
+                    onPressed: () {
+                      // lógica para envio do email aqui
+                      print("Enviar email para: ${emailController.text}");
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text(
+                      'Enviar email',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Center(
+              child: TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: const Text(
+                  'Cancelar',
+                  style: TextStyle(color: Colors.grey),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -271,7 +360,7 @@ class _LoginPageState extends State<LoginPage> {
                     children: [
                       // Esqueci minha senha
                       TextButton(
-                        onPressed: _showPasswordResetDialog,
+                        onPressed: _showForgotPasswordDialog,
                         child: const Text(
                           'Esqueci minha senha',
                           style: TextStyle(color: Colors.green),

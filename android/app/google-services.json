@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "415477179655",
+    "project_id": "gestaoprojetos-5ce13",
+    "storage_bucket": "gestaoprojetos-5ce13.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:415477179655:android:a4b31098de02546eca51a2",
+        "android_client_info": {
+          "package_name": "com.example.gestaoveiculos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDHSuGPYajP4PnbOF6VzZLUBRpiNZO6v_A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
